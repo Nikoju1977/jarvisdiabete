@@ -39,6 +39,22 @@ async function scenario(label,viewport){
   await page.locator("#entryDialog").waitFor({state:"hidden"});
   assert.match(await page.locator("#vaultStatus").innerText(),/Sans stockage/i);
  });
+ await check(label+" : aide accessible sans recouvrir la navigation",async()=>{
+  const guide=page.locator("#studio-niko-embedded-guide");
+  const trigger=guide.locator("summary");
+  await trigger.tap();
+  assert.ok(await guide.locator(".sn-guide-sheet").isVisible());
+  await guide.getByRole("button",{name:"Fermer ×"}).tap();
+  assert.equal(await guide.getAttribute("open"),null);
+  await trigger.tap();
+  await page.keyboard.press("Escape");
+  assert.equal(await guide.getAttribute("open"),null);
+  assert.ok(await trigger.evaluate(e=>document.activeElement===e));
+  assert.ok(await page.locator("nav button").evaluateAll(buttons=>buttons.every(button=>{
+   const r=button.getBoundingClientRect();
+   return button.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+  })),"Tous les onglets doivent recevoir les clics à leur centre");
+ });
  await check(label+" : nav + question clavier",async()=>{
   await page.locator('nav [data-tab="chat"]').click();
   await page.locator("#question").fill("Explique le diabète de type 1");
