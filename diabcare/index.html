@@ -24,7 +24,28 @@
 #confirmGlucose::backdrop,#confirmFood::backdrop{background:#010814e3}
 </style><link rel="stylesheet" href="./ui.css"><link rel="stylesheet" href="./voice-ui.css"></head><body>
 <div class="wrapper">
-<header><div class="logo" aria-hidden="true">D</div><div><h1>DiabCare</h1><p>JARVIS · Compagnon vocal DT1</p></div><span class="net" id="netStatus" aria-live="polite">Hors ligne</span></header>
+<header><div class="logo" aria-hidden="true">D</div><div><h1>DiabCare</h1><p>JARVIS · Compagnon vocal DT1</p></div><span class="net" id="netStatus" aria-live="polite">Hors ligne</span>
+<details id="studio-niko-embedded-guide" role="region" aria-label="Mode d'emploi de jarvisdiabete">
+  <summary aria-label="Mode d’emploi" title="Ouvrir le mode d’emploi"><span class="sn-guide-question" aria-hidden="true">?</span><span class="sn-guide-label">Mode d’emploi</span></summary>
+  <section class="sn-guide-sheet" aria-labelledby="studio-niko-guide-title">
+<div class="sn-guide-actions"><button class="sn-guide-close" type="button">Fermer ×</button></div>
+    <span class="sn-guide-caption">STUDIO NIKO / GUIDE INTÉGRÉ</span>
+    <h2 id="studio-niko-guide-title">jarvisdiabete</h2>
+    <p>Compagnon de suivi du diabète, prototype expérimental.</p>
+    <h3>Premiers pas</h3>
+    <ol><li>Ouvrez l&#39;assistant et consultez les outils de suivi disponibles.</li><li>Utilisez la saisie ou la voix si le navigateur l&#39;autorise.</li><li>Contrôlez toute information médicale auprès de votre équipe soignante.</li></ol>
+    <h3>Avant de commencer</h3>
+    <p>Outil expérimental de suivi ou démonstration, non destiné au diagnostic ou aux décisions de traitement.</p>
+    <div class="sn-guide-warning" role="note">Assistant non certifié ; un professionnel de santé reste indispensable.</div>
+    <h3>En cas de problème</h3>
+    <p>En cas de page vide ou d&#39;erreur : rechargez une fois, vérifiez la connexion et les permissions ; sur une PWA déjà installée, fermez-la puis rouvrez-la pour actualiser son cache. Consultez le dépôt GitHub si le problème persiste.</p>
+    <div class="sn-guide-links">
+      <a href="https://github.com/Nikoju1977/jarvisdiabete" target="_blank" rel="noopener noreferrer">Documentation et code ↗</a>
+      <a href="https://studio-niko-hub.vercel.app/#catalogue" target="_blank" rel="noopener noreferrer">Studio Niko Hub ↗</a>
+    </div>
+  </section>
+</details>
+</header>
 <main>
 <section class="screen active" id="screen-chat" aria-label="Assistant">
 
@@ -206,60 +227,26 @@
 #studio-niko-embedded-guide .sn-guide-links a:hover{background:#254550!important}
 @media(max-width:480px){#studio-niko-embedded-guide .sn-guide-sheet{max-height:calc(100dvh - 115px)!important;padding:18px!important}}
 @media(prefers-reduced-motion:reduce){#studio-niko-embedded-guide *{transition:none!important;animation:none!important}}
-/* STUDIO-NIKO-GUIDE-V2: aide compacte, mobile et non bloquante */
-#studio-niko-embedded-guide{z-index:70!important;left:max(8px,env(safe-area-inset-left,0px))!important;right:auto!important;bottom:max(8px,env(safe-area-inset-bottom,0px))!important;width:38px!important;max-width:38px!important;pointer-events:none!important}
-#studio-niko-embedded-guide[open]{z-index:1500!important}
-#studio-niko-embedded-guide>summary{display:grid!important;place-items:center!important;gap:0!important;width:38px!important;height:38px!important;min-height:38px!important;padding:0!important;border-radius:12px!important;box-shadow:0 3px 12px #0007!important;pointer-events:auto!important;touch-action:manipulation!important}
-#studio-niko-embedded-guide>summary .sn-guide-question{width:32px!important;height:32px!important;background:transparent!important;color:#efffff!important;font:800 19px/1 system-ui,sans-serif!important}
-#studio-niko-embedded-guide>summary .sn-guide-label{display:none!important}
-#studio-niko-embedded-guide .sn-guide-sheet{left:0!important;right:auto!important;pointer-events:auto!important;max-height: min(68dvh,600px)!important;padding:14px 16px 17px!important;width:min(390px,calc(100vw - 20px))!important;box-shadow:0 16px 55px #000b!important}
-#studio-niko-embedded-guide .sn-guide-actions{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;position:sticky!important;top:-14px!important;z-index:2!important;padding:7px 0 10px!important;background:#0d2130!important}
-#studio-niko-embedded-guide .sn-guide-actions button{all:unset!important;box-sizing:border-box!important;display:inline-flex!important;justify-content:center!important;align-items:center!important;cursor:pointer!important;color:#e5ffff!important;background:#183946!important;border:1px solid #548e99!important;border-radius:8px!important;padding:7px 10px!important;font:700 12px/1.2 system-ui,sans-serif!important;min-height:34px!important;touch-action:manipulation!important}
-#studio-niko-embedded-guide .sn-guide-actions button:focus-visible{outline:2px solid #e9c38e!important;outline-offset:2px!important}
-#studio-niko-embedded-guide[data-dock="right"]{left:auto!important;right:max(8px,env(safe-area-inset-right,0px))!important}
-#studio-niko-embedded-guide[data-dock="right"] .sn-guide-sheet{left:auto!important;right:0!important}
-@media(max-width:480px){
-  #studio-niko-embedded-guide .sn-guide-sheet{max-height:min(65dvh,540px)!important;padding:12px 14px 15px!important}
-  #studio-niko-embedded-guide .sn-guide-actions{top:-12px!important}
-}
-@media(max-height:460px){
-  #studio-niko-embedded-guide{top:max(6px,env(safe-area-inset-top,0px))!important;bottom:auto!important}
-  #studio-niko-embedded-guide .sn-guide-sheet{top:calc(100% + 8px)!important;bottom:auto!important;max-height:calc(100dvh - 60px)!important}
-}
+/* DiabCare: an in-flow header trigger cannot overlap the fixed bottom navigation. */
+header #studio-niko-embedded-guide{position:static!important;inset:auto!important;flex:0 0 44px!important;width:44px!important;max-width:44px!important;pointer-events:auto!important}
+header #studio-niko-embedded-guide>summary{display:grid!important;place-items:center!important;gap:0!important;width:44px!important;height:44px!important;min-height:44px!important;padding:0!important;border-radius:12px!important;touch-action:manipulation!important}
+header #studio-niko-embedded-guide>summary .sn-guide-question{width:32px!important;height:32px!important;background:transparent!important;color:#efffff!important;font:800 19px/1 system-ui,sans-serif!important}
+header #studio-niko-embedded-guide>summary .sn-guide-label{display:none!important}
+header #studio-niko-embedded-guide .sn-guide-sheet{top:calc(100% + 6px)!important;bottom:auto!important;right:12px!important;max-height:min(65dvh,600px)!important;padding:14px 16px 17px!important;width:min(390px,calc(100vw - 24px))!important;box-shadow:0 16px 55px #000b!important}
+header #studio-niko-embedded-guide .sn-guide-actions{display:flex!important;justify-content:flex-end!important;position:sticky!important;top:-14px!important;z-index:2!important;padding:7px 0 10px!important;background:#0d2130!important}
+header #studio-niko-embedded-guide .sn-guide-actions button{all:unset!important;box-sizing:border-box!important;display:inline-flex!important;justify-content:center!important;align-items:center!important;cursor:pointer!important;color:#e5ffff!important;background:#183946!important;border:1px solid #548e99!important;border-radius:8px!important;padding:6px 10px!important;min-height:44px!important}
+header #studio-niko-embedded-guide .sn-guide-actions button:focus-visible{outline:2px solid #e9c38e!important;outline-offset:2px!important}
+@media(max-width:390px){header:has(#studio-niko-embedded-guide){gap:8px}}
 </style>
-<details id="studio-niko-embedded-guide" role="region" aria-label="Mode d'emploi de jarvisdiabete">
-  <summary aria-label="Mode d’emploi" title="Ouvrir le mode d’emploi"><span class="sn-guide-question" aria-hidden="true">?</span><span class="sn-guide-label">Mode d’emploi</span></summary>
-  <section class="sn-guide-sheet" aria-labelledby="studio-niko-guide-title">
-<div class="sn-guide-actions"><button class="sn-guide-dock" type="button" aria-label="Déplacer le bouton d'aide de l'autre côté">Changer de côté</button><button class="sn-guide-close" type="button">Fermer ×</button></div>
-    <span class="sn-guide-caption">STUDIO NIKO / GUIDE INTÉGRÉ</span>
-    <h2 id="studio-niko-guide-title">jarvisdiabete</h2>
-    <p>Compagnon de suivi du diabète, prototype expérimental.</p>
-    <h3>Premiers pas</h3>
-    <ol><li>Ouvrez l&#39;assistant et consultez les outils de suivi disponibles.</li><li>Utilisez la saisie ou la voix si le navigateur l&#39;autorise.</li><li>Contrôlez toute information médicale auprès de votre équipe soignante.</li></ol>
-    <h3>Avant de commencer</h3>
-    <p>Outil expérimental de suivi ou démonstration, non destiné au diagnostic ou aux décisions de traitement.</p>
-    <div class="sn-guide-warning" role="note">Assistant non certifié ; un professionnel de santé reste indispensable.</div>
-    <h3>En cas de problème</h3>
-    <p>En cas de page vide ou d&#39;erreur : rechargez une fois, vérifiez la connexion et les permissions ; sur une PWA déjà installée, fermez-la puis rouvrez-la pour actualiser son cache. Consultez le dépôt GitHub si le problème persiste.</p>
-    <div class="sn-guide-links">
-      <a href="https://github.com/Nikoju1977/jarvisdiabete" target="_blank" rel="noopener noreferrer">Documentation et code ↗</a>
-      <a href="https://studio-niko-hub.vercel.app/#catalogue" target="_blank" rel="noopener noreferrer">Studio Niko Hub ↗</a>
-    </div>
-  </section>
-</details>
+
 <script>
-/* STUDIO-NIKO-GUIDE-V2: fermeture et préférence locale facultative */
+/* Le guide se ferme sans modifier le mode ou les données de l’application. */
 (function(){
   'use strict';
   var guide=document.getElementById('studio-niko-embedded-guide');
   if(!guide)return;
   var trigger=guide.querySelector('summary');
-  try{if(localStorage.getItem('studio-niko-guide-dock')==='right')guide.dataset.dock='right';}catch(e){}
   guide.querySelector('.sn-guide-close').addEventListener('click',function(){guide.open=false;trigger.focus();});
-  guide.querySelector('.sn-guide-dock').addEventListener('click',function(){
-    guide.dataset.dock=guide.dataset.dock==='right'?'left':'right';
-    try{localStorage.setItem('studio-niko-guide-dock',guide.dataset.dock);}catch(e){}
-  });
   document.addEventListener('keydown',function(e){
     if(e.key==='Escape'&&guide.open){guide.open=false;trigger.focus();}
   });
